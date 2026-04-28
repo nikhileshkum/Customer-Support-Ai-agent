@@ -1,8 +1,10 @@
 import requests
 
-API_KEY = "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"
+from config import get_settings
 
-URL = "https://openrouter.ai/api/v1/chat/completions"
+settings = get_settings()
+
+URL = f"{settings.OPENROUTER_BASE_URL.rstrip('/')}/chat/completions"
 
 
 SYSTEM_PROMPT = """
@@ -23,14 +25,16 @@ Never mention services that are not listed in the company knowledge.
 """
 
 def llm(prompt):
+    if not settings.OPENROUTER_API_KEY:
+        return "The AI knowledge service is not configured yet."
 
     headers = {
-        "Authorization": f"Bearer {API_KEY}",
+        "Authorization": f"Bearer {settings.OPENROUTER_API_KEY}",
         "Content-Type": "application/json"
     }
 
     payload = {
-        "model": "meta-llama/llama-3-8b-instruct",
+        "model": settings.OPENROUTER_MODEL,
         "messages": [
             {
                 "role": "system",

@@ -27,6 +27,9 @@ class Settings:
     MAX_MESSAGE_LENGTH: int = int(os.getenv("MAX_MESSAGE_LENGTH", 1000))
     MAX_SESSIONS: int = int(os.getenv("MAX_SESSIONS", 10000))
     SESSION_TIMEOUT: int = int(os.getenv("SESSION_TIMEOUT", 3600))
+    OPENROUTER_API_KEY: str = os.getenv("OPENROUTER_API_KEY", "")
+    OPENROUTER_MODEL: str = os.getenv("OPENROUTER_MODEL", "meta-llama/llama-3-8b-instruct")
+    OPENROUTER_BASE_URL: str = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
 
     # Logging
     LOG_LEVEL: str = os.getenv("LOG_LEVEL", "INFO")

@@ -2,15 +2,24 @@ from langchain_openai import ChatOpenAI
 from langchain_core.tools import tool
 from langgraph.prebuilt import create_react_agent
 
+from config import get_settings
 from utils.order_service import get_order_status
 
+settings = get_settings()
 
-llm = ChatOpenAI(
-    model="openai/gpt-4o-mini",
-    api_key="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",
-    base_url="https://openrouter.ai/api/v1",
-    temperature=0
-)
+
+def get_agent():
+    if not settings.OPENROUTER_API_KEY:
+        raise RuntimeError("OPENROUTER_API_KEY is not configured.")
+
+    llm = ChatOpenAI(
+        model="openai/gpt-4o-mini",
+        api_key=settings.OPENROUTER_API_KEY,
+        base_url=settings.OPENROUTER_BASE_URL,
+        temperature=0
+    )
+
+    return create_react_agent(llm, tools)
 
 
 @tool
@@ -21,10 +30,9 @@ def track_order_tool(order_id: str):
 
 tools = [track_order_tool]
 
-agent = create_react_agent(llm, tools)
-
 
 def run_agent(user_message):
+    agent = get_agent()
 
     response = agent.invoke(
         {"messages": [("user", user_message)]}

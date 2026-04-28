@@ -6,6 +6,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, EmailStr, Field
 
+from config import get_settings
 from utils.db import (
     create_support_request,
     get_help_center_overview,
@@ -24,6 +25,7 @@ from utils.botpress_tables import capture_track_order_email
 
 BASE_DIR = Path(__file__).resolve().parent
 FRONTEND_DIR = BASE_DIR / 'frontend'
+settings = get_settings()
 
 app = FastAPI(title='Nufoods Chatbot')
 app.mount('/static', StaticFiles(directory=str(FRONTEND_DIR)), name='static')
@@ -711,7 +713,12 @@ def api_help():
     return {'message': 'Use the /chat endpoint to interact with the chatbot.'}
 
 
+@app.get('/health')
+def healthcheck():
+    return {'status': 'ok'}
+
+
 if __name__ == '__main__':
     import uvicorn
 
-    uvicorn.run('main:app', host='0.0.0.0', port=8000, reload=True)
+    uvicorn.run('main:app', host=settings.HOST, port=settings.PORT, reload=settings.DEBUG)
