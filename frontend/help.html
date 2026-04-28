@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nufoods Help Center</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">Nufoods</div>
+  <nav>
+    <a href="/">Overview</a>
+    <a href="/help" class="active">Help Center</a>
+    <a href="mailto:support@nufoods.com">Email Support</a>
+  </nav>
+</header>
+
+<main>
+  <section class="help-hero">
+    <div class="help-hero-card">
+      <p class="eyebrow">Support workspace</p>
+      <h1 class="help-intro">Get help with orders, payments, refunds, and delivery issues.</h1>
+      <p class="help-automated">Use the tools below for guided actions, or open live chat if the issue needs immediate attention.</p>
+      <div class="help-search">
+        <input id="help-search-input" type="search" placeholder="Search tracking, refunds, support tickets, or payments" oninput="filterHelpTopics()">
+        <button onclick="filterHelpTopics()">Search</button>
+      </div>
+      <div class="help-hero-actions">
+        <button class="help-hero-btn" onclick="openChat()">Open Chat</button>
+        <a class="help-hero-link" href="mailto:support@nufoods.com">Email Support</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="help-status-bar">
+    <div class="max-width-1400 help-status-grid">
+      <div class="status-card live">
+        <p class="status-label">Support Status</p>
+        <h3 id="support-status-value">Loading...</h3>
+        <p id="support-status-note">Checking support availability and queue health.</p>
+      </div>
+      <div class="status-card">
+        <p class="status-label">First Response</p>
+        <h3 id="support-first-response">Loading...</h3>
+        <p>Average first reply target for open support requests.</p>
+      </div>
+      <div class="status-card">
+        <p class="status-label">Resolution Goal</p>
+        <h3 id="support-resolution-time">Loading...</h3>
+        <p>Typical target for standard customer support issues.</p>
+      </div>
+      <div class="status-card metrics">
+        <p class="status-label">Today</p>
+        <div class="status-metric-list">
+          <span><strong id="support-requests-today">0</strong> requests</span>
+          <span><strong id="support-issues-today">0</strong> issue reports</span>
+          <span><strong id="support-helpful-rate">0%</strong> helpful votes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="help-topics">
+    <div class="max-width-1400">
+      <h2 class="section-title">Popular Help Topics</h2>
+      <p class="section-subtitle">Start with the topic closest to the outcome you need.</p>
+      <div class="topic-grid" id="topic-grid">
+        <div class="topic-card clickable" data-topic="track">
+          <div>
+            <h3>Track an order</h3>
+            <p>Find active and recent orders by email and review their current status.</p>
+          </div>
+          <div class="topic-arrow">&gt;</div>
+        </div>
+        <div class="topic-card clickable" data-topic="payment">
+          <div>
+            <h3>Update payment information</h3>
+            <p>Get guidance for cards, UPI, wallets, and failed payment attempts.</p>
+          </div>
+          <div class="topic-arrow">&gt;</div>
+        </div>
+        <div class="topic-card clickable" data-topic="refund">
+          <div>
+            <h3>Request a refund</h3>
+            <p>Review refund timing and open an issue against the affected order.</p>
+          </div>
+          <div class="topic-arrow">&gt;</div>
+        </div>
+        <div class="topic-card clickable" data-topic="promo">
+          <div>
+            <h3>Apply promo codes</h3>
+            <p>See how offers are applied and what to check if a code fails.</p>
+          </div>
+          <div class="topic-arrow">&gt;</div>
+        </div>
+        <div class="topic-card clickable" data-topic="late">
+          <div>
+            <h3>Late delivery support</h3>
+            <p>Escalate delayed delivery issues and move quickly to a support contact.</p>
+          </div>
+          <div class="topic-arrow">&gt;</div>
+        </div>
+        <div class="topic-card clickable" data-topic="support-status">
+          <div>
+            <h3>Check support ticket status</h3>
+            <p>Use a support ticket ID to review the latest request status.</p>
+          </div>
+          <div class="topic-arrow">&gt;</div>
+        </div>
+      </div>
+      <div id="no-results-message" class="no-results-message">No topics matched your search. Try another keyword or open chat.</div>
+    </div>
+  </section>
+
+  <section class="recent-topics-section" id="recent-topics-section" style="display: none;">
+    <div class="max-width-1400">
+      <h2 class="section-title">Recently Viewed</h2>
+      <p class="section-subtitle">Pick up where you left off.</p>
+      <div id="recent-topics-grid" class="recent-topics-grid"></div>
+    </div>
+  </section>
+
+  <div id="topic-modal-overlay" class="topic-modal-overlay" onclick="closeTopicModal()">
+    <div class="topic-modal" onclick="event.stopPropagation()">
+      <button class="topic-modal-close" onclick="closeTopicModal()">x</button>
+      <h3 id="topic-modal-title">Track your order</h3>
+      <p id="topic-modal-text">Enter your email address to view all orders linked to your account.</p>
+      <p id="topic-modal-detail">We will load your order history and show current delivery status, cancellation options, or issue reporting.</p>
+      <div id="topic-modal-form" class="topic-modal-form" style="display: none;">
+        <label id="topic-modal-input-label" for="topic-modal-input">Email Address</label>
+        <input id="topic-modal-input" type="text" placeholder="your.email@example.com">
+        <button class="topic-modal-submit" onclick="submitModalForm()">View Orders</button>
+        <p id="topic-modal-note" class="topic-modal-note">Enter the email address used to place your orders.</p>
+      </div>
+      <p class="topic-modal-helpful">Was this helpful?</p>
+      <div class="topic-modal-actions">
+        <button class="topic-modal-btn primary" onclick="confirmTopicAction()">Yes, thank you</button>
+        <button class="topic-modal-btn secondary" onclick="needMoreHelp()">No, I need more help</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="help-actions">
+    <div class="max-width-1400 help-actions-grid">
+      <div class="help-action-card clickable" data-action="track">
+        <h4>Track Orders</h4>
+        <p>View order history and delivery status using the order email.</p>
+      </div>
+      <div class="help-action-card clickable" data-action="cancel">
+        <h4>Cancel Eligible Orders</h4>
+        <p>Open a guided cancellation flow for orders that have not been completed.</p>
+      </div>
+      <div class="help-action-card clickable" data-action="issue">
+        <h4>Report an Issue</h4>
+        <p>Select the affected order and send a structured issue report to support.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="support-request-section">
+    <div class="max-width-1400 support-request-grid">
+      <div class="support-request-copy">
+        <p class="support-request-eyebrow">Escalation Desk</p>
+        <h2>Submit a support request</h2>
+        <p>Create a support ticket for issues that need hands-on follow-up from the operations or customer support team.</p>
+        <ul class="support-request-list">
+          <li>Order, payment, refund, and delivery categories</li>
+          <li>Ticket ID returned immediately after submission</li>
+          <li>Compatible with later ticket-status checks</li>
+        </ul>
+      </div>
+      <form id="support-request-form" class="support-request-form">
+        <label for="support-category">Category</label>
+        <select id="support-category" name="category">
+          <option value="Order status">Order status</option>
+          <option value="Refund request">Refund request</option>
+          <option value="Payment issue">Payment issue</option>
+          <option value="Delivery problem">Delivery problem</option>
+          <option value="General support">General support</option>
+        </select>
+
+        <label for="support-email">Email address</label>
+        <input id="support-email" name="email" type="email" placeholder="your.email@example.com">
+
+        <label for="support-order-id">Order ID (optional)</label>
+        <input id="support-order-id" name="order_id" type="text" placeholder="123 or 456">
+
+        <label for="support-message">What happened?</label>
+        <textarea id="support-message" name="message" rows="5" placeholder="Describe the issue, what happened, and what outcome you need."></textarea>
+
+        <button type="submit">Submit Support Request</button>
+        <p id="support-request-result" class="support-request-result"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="support-request-section support-status-section" id="support-status-section">
+    <div class="max-width-1400 support-request-grid">
+      <div class="support-request-copy">
+        <p class="support-request-eyebrow">Ticket Lookup</p>
+        <h2>Check an existing support request</h2>
+        <p>Already have a ticket ID? Check its current status here without resubmitting the issue.</p>
+        <ul class="support-request-list">
+          <li>Works with IDs like HC-1234ABCD</li>
+          <li>Shows category, date, and current request status</li>
+          <li>Useful after chat, email, or manual follow-up</li>
+        </ul>
+      </div>
+      <form id="support-status-form" class="support-request-form">
+        <label for="support-status-request-id">Support ticket ID</label>
+        <input id="support-status-request-id" name="request_id" type="text" placeholder="HC-1234ABCD">
+
+        <button type="submit">Check Status</button>
+        <p id="support-status-result" class="support-request-result"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="help-resources">
+    <div class="max-width-1400 help-resources-grid">
+      <div class="resource-card">
+        <h3>Need immediate help?</h3>
+        <p>If the issue is time-sensitive, use chat or contact support directly while your ticket is being reviewed.</p>
+        <div class="resource-buttons">
+          <button class="resource-btn" onclick="openChat()">Open Chat</button>
+          <a class="resource-btn secondary" href="mailto:support@nufoods.com">Email Support</a>
+          <a class="resource-btn secondary" href="tel:+919999999999">Call Support</a>
+        </div>
+      </div>
+      <div class="resource-card highlight-card">
+        <h3>Recommended Support Tools</h3>
+        <ul class="resource-list">
+          <li>Track by email</li>
+          <li>Guided cancellation flow</li>
+          <li>Issue reporting form</li>
+          <li>Ticket lookup by request ID</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Nufoods. All rights reserved.</p>
+  <p>Support tools for delivery, payment, refund, and escalation workflows.</p>
+</footer>
+
+<div id="chatbot-button" onclick="toggleChatbot()">Chat</div>
+
+<div id="chatbot-container">
+  <div id="chatbot-header">
+    Nufoods Support
+    <span onclick="toggleChatbot()" class="close-btn">x</span>
+  </div>
+  <iframe
+    id="chatbot-frame"
+    title="Nufoods Botpress Chat"
+    loading="lazy"
+    referrerpolicy="origin"
+    allow="clipboard-write; microphone"
+  ></iframe>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

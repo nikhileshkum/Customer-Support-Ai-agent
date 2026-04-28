@@ -1,0 +1,31 @@
+text,intent
+hello,greeting
+hi there,greeting
+good morning,greeting
+where is my order,order_status
+track my order,order_status
+order status please,order_status
+cancel my order,cancel_order
+i want to cancel my order,cancel_order
+refund my product,refund_request
+i want a refund,refund_request
+how long is delivery,shipping_info
+delivery time,shipping_info
+do you sell laptops,product_query
+show me shoes,product_query
+my product is damaged,complaint
+this item is broken,complaint
+my order is damaged,complaint
+the product arrived damaged,complaint
+item is broken,complaint
+my package was damaged,complaint
+i received a damaged product,complaint
+the order got damaged,complaint
+product box is damaged,complaint
+my item is defective,complaint
+i got a damaged item,complaint
+product is faulty,complaint
+this item is not working,complaint
+i want to report a damaged product,complaint
+the item came broken,complaint
+my delivery was damaged,complaint

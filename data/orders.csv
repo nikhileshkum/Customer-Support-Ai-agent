@@ -1,0 +1,6 @@
+order_id,name,address,product,status,delivery_date
+101,Rahul Sharma,Hyderabad,Nike Shoes,Shipped,2026-03-15
+102,Anita Verma,Bangalore,iPhone 15,Processing,2026-03-18
+103,Rohan Gupta,Delhi,Laptop,Delivered,2026-03-10
+123,Nikhilesh Kumar,Vijayawada,Headphones,Out for Delivery,2026-03-12
+124,Arjun Reddy,Hyderabad,Smart Watch,Processing,2026-03-16

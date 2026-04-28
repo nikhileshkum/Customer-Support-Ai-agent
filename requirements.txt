@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+sentence-transformers
+faiss-cpu
+rank-bm25
+numpy
+scikit-learn
+PyPDF2
+python-dotenv
+pydantic
+pandas
+aiofiles
+email-validator

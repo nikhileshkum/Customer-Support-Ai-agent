@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nufoods | Delivery Support and Order Tracking</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">Nufoods</div>
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#services">Services</a>
+    <a href="#process">How It Works</a>
+    <a href="#faq">FAQ</a>
+    <a href="/help">Help Center</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="overview">
+    <img src="/static/images/main.jpg" class="hero-img" alt="Prepared meals ready for delivery">
+    <div class="hero-overlay">
+      <p class="eyebrow">Reliable delivery operations</p>
+      <h1>Food delivery with clear support, faster tracking, and fewer dead ends.</h1>
+      <p class="hero-copy">Nufoods combines order handling, live support, and self-service workflows so customers can track, report, and resolve issues without friction.</p>
+      <div class="hero-actions">
+        <button class="cta-btn" onclick="openChat()">Open Support Chat</button>
+        <a class="secondary-btn" href="/help">Visit Help Center</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-strip">
+    <div class="max-width-1400 trust-grid">
+      <div class="trust-item">
+        <strong>24/7</strong>
+        <span>Support coverage</span>
+      </div>
+      <div class="trust-item">
+        <strong>Real-time</strong>
+        <span>Order tracking flows</span>
+      </div>
+      <div class="trust-item">
+        <strong>Ticketed</strong>
+        <span>Issue escalation process</span>
+      </div>
+      <div class="trust-item">
+        <strong>Guided</strong>
+        <span>Refund and cancellation help</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="services">
+    <div class="max-width-1400">
+      <h2 class="section-title">Core Services</h2>
+      <p class="section-subtitle">The platform is focused on the workflows customers need most after placing an order.</p>
+      <div class="feature-panels">
+        <article class="panel-card">
+          <h3>Order Tracking</h3>
+          <p>Customers can check active orders by order ID or email and review current delivery states in one place.</p>
+        </article>
+        <article class="panel-card">
+          <h3>Issue Reporting</h3>
+          <p>Delivery problems, refund requests, and support handoffs are captured as trackable support tickets.</p>
+        </article>
+        <article class="panel-card">
+          <h3>Support Workflows</h3>
+          <p>Help topics, contact options, and escalation forms are structured so customers can solve common problems quickly.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-it-works" id="process">
+    <div class="max-width-1400">
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-subtitle">A clear support path from order placement to issue resolution.</p>
+      <div class="work-grid">
+        <div class="work-card">
+          <div class="work-icon">1</div>
+          <h3>Place or receive an order</h3>
+          <p>Customers complete checkout and receive order identifiers that support later tracking.</p>
+        </div>
+        <div class="work-card">
+          <div class="work-icon">2</div>
+          <h3>Use self-service help first</h3>
+          <p>Tracking, cancellation, refund guidance, and help topics are available immediately.</p>
+        </div>
+        <div class="work-card">
+          <div class="work-icon">3</div>
+          <h3>Escalate when needed</h3>
+          <p>Support requests create ticket IDs so follow-up status can be checked without repeating context.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services-highlight">
+    <div class="max-width-1400 split-layout">
+      <div class="split-copy">
+        <p class="eyebrow">Recommended addition</p>
+        <h2>Business and group ordering support</h2>
+        <p>For teams, offices, and repeat buyers, a dedicated ordering and escalation lane reduces confusion and shortens response time.</p>
+        <ul class="simple-list">
+          <li>Priority handling for larger orders</li>
+          <li>Centralized contact for billing and delivery issues</li>
+          <li>Ticket-based follow-up for operations teams</li>
+        </ul>
+      </div>
+      <div class="split-card">
+        <h3>Why this is worth keeping</h3>
+        <p>It fits the current support-first product direction better than decorative promotional sections. It also gives the site a clearer business use case.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="max-width-1400">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-subtitle">Straightforward answers for the most common support questions.</p>
+      <div class="faq-list">
+        <div class="faq-item" onclick="toggleFaq(0)">
+          <div class="faq-question">How do I track an order?</div>
+          <div class="faq-answer">Use the help center to track by email, or ask the chat assistant with your order ID.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(1)">
+          <div class="faq-question">Can I cancel an order?</div>
+          <div class="faq-answer">Eligible orders can be cancelled through the guided cancellation flow in the help center.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(2)">
+          <div class="faq-question">How do support tickets work?</div>
+          <div class="faq-answer">Every submitted support request returns a ticket ID that can be checked later from the help center.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter" id="newsletter">
+    <div class="max-width-1400 newsletter-inner">
+      <div>
+        <h2 class="section-title">Get product and support updates</h2>
+        <p class="section-subtitle">Subscribe for service announcements, support improvements, and operational updates.</p>
+      </div>
+      <div class="newsletter-form">
+        <input id="newsletter-email" type="email" placeholder="Enter your email address">
+        <button onclick="subscribeNewsletter()">Subscribe</button>
+      </div>
+      <div id="newsletter-message" class="newsletter-message"></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="max-width-1400">
+      <h2 class="section-title section-title-light">Contact Nufoods</h2>
+      <p class="section-subtitle section-subtitle-light">Use the help center for guided workflows, or reach the team directly for urgent cases.</p>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <h3>Email</h3>
+          <p>support@nufoods.com</p>
+          <p>orders@nufoods.com</p>
+        </div>
+        <div class="contact-item">
+          <h3>Phone</h3>
+          <p>+91-XXXXXXXXXX</p>
+          <p>Available 24/7</p>
+        </div>
+        <div class="contact-item">
+          <h3>Help Center</h3>
+          <p>Track orders, submit requests, and check ticket status.</p>
+          <p><a href="/help">Open support tools</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Nufoods. All rights reserved.</p>
+  <p>Operational support for delivery, tracking, and issue resolution.</p>
+</footer>
+
+<div id="chatbot-button" onclick="toggleChatbot()">Chat</div>
+
+<div id="chatbot-container">
+  <div id="chatbot-header">
+    Nufoods Support
+    <span onclick="toggleChatbot()" class="close-btn">x</span>
+  </div>
+  <iframe
+    id="chatbot-frame"
+    title="Nufoods Botpress Chat"
+    loading="lazy"
+    referrerpolicy="origin"
+    allow="clipboard-write; microphone"
+  ></iframe>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
